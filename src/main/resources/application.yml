@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: ai
   ai:
     vectorstore:
       elasticsearch:
@@ -18,7 +20,7 @@ spring:
             search:
               url: http://localhost:8577/mcp/search/
   rabbitmq:
-    host: 192.168.200.132
+    host: 127.0.0.1
     port: 5672
     username: admin
     password: admin
@@ -28,7 +30,7 @@ spring:
         retry:
           max-attempts: 3
   elasticsearch:
-    uris: http://192.168.200.132:9200 # 修改为你的ES地址，如果是集群，用逗号分隔
+    uris: http://127.0.0.1:9200 # 修改为你的ES地址，如果是集群，用逗号分隔
 #    username: elastic # 如果你的ES有安全认证
 #    password: your_password # 对应的密码
   servlet:
@@ -39,17 +41,15 @@ spring:
     type: com.alibaba.druid.pool.DruidDataSource
     #MySQL配置
     driverClassName: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.200.132:3306/AIDB?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://127.0.0.1:3306/aidb?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&allowPublicKeyRetrieval=true
     username: root
-    password: 123456
-  application:
-    name: ai
+    password: root
   # redis配置
   data:
     redis:
       # TODO 修改成自己的ip与端口号
-      host: 192.168.200.132
-      port: 6389
+      host: 127.0.0.1
+      port: 6379
 #      password:
 
 logging:
@@ -93,9 +93,9 @@ mybatis:
 #minio配置
 ai-chat-demo:
   minio:
-    endpointUrl: http://192.168.200.132:9001
-    accessKey: admin
-    secretKey: admin123456
+    endpointUrl: http://127.0.0.1:9005
+    accessKey: minioadmin
+    secretKey: minioadmin
     bucketName: ai-chat-multimodel-bucket
 
 server:

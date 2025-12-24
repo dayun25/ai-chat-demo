@@ -15,7 +15,6 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.content.Media;
-import org.springframework.ai.mcp.AsyncMcpToolCallbackProvider;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.openai.OpenAiChatOptions;
 import org.springframework.ai.openai.api.OpenAiApi;
@@ -86,6 +85,10 @@ public class ChatClientFactory {
      */
     public ChatClient getOrCreateClient(AiConfig aiConfig) {
         return clientCache.computeIfAbsent(aiConfig.getId(), k -> createClient(aiConfig));
+    }
+
+    public void deleteClient(Integer id) {
+        clientCache.remove(id);
     }
 
     /**
